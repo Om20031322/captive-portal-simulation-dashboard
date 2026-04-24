@@ -1,50 +1,50 @@
-# Captive Portal Simulation Dashboard
+# 🚀 Captive Portal Simulation Dashboard
 
-A polished React + Vite frontend that simulates captive portal authentication and ACL-based network access control for a university networking project.
+A modern **React + Vite dashboard** that simulates a real-world **captive portal authentication system** using ACL-based network access control.
 
-## Stack
+This project visually demonstrates how **user authentication controls network access** in public WiFi systems using a fully interactive UI and simulated router CLI.
 
-- React
-- Vite
-- JavaScript
-- Tailwind CSS
+---
 
-## Run locally
+## 🎯 Features
+
+- 🔐 User Authentication Simulation (Login / Logout)
+- 🌐 Network Topology Visualization (UserPC, AdminPC, Switch, Router, Server)
+- 🔴 Blocked vs 🟢 Allowed Traffic Flow Visualization
+- 🖥️ Interactive Router CLI Terminal (supports ACL commands)
+- 📊 Live Status Dashboard (ACL state, access control, reachability)
+- 📜 Activity Log with real-time updates
+- ⚡ Request Simulation (blocked vs allowed requests)
+- 🎨 Modern UI with Tailwind CSS
+
+---
+
+## 🧠 How It Works
+
+### 🔴 Before Login
+- UserPC is **Not Authenticated**
+- Router ACL = **DENY**
+- Portal Server = **Blocked**
+
+### 🟢 After Login
+- UserPC is **Authenticated**
+- Router ACL = **PERMIT**
+- Portal Server = **Reachable**
+
+AdminPC remains allowed at all times.
+
+---
+
+## 🖥️ Router CLI Simulation
+
+The dashboard includes a simulated router terminal supporting commands like:
 
 ```bash
-npm install
-npm run dev
-```
-
-## Build for production
-
-```bash
-npm run build
-```
-
-## Project structure
-
-```text
-src/
-  components/
-    ActivityLog.jsx
-    AuthPanel.jsx
-    DeviceCard.jsx
-    ExplanationSection.jsx
-    Footer.jsx
-    Header.jsx
-    RequestSimulation.jsx
-    RouterPanel.jsx
-    StatusSummary.jsx
-    SwitchPanel.jsx
-    TopologyMap.jsx
-  App.jsx
-  index.css
-  main.jsx
-```
-
-## Notes
-
-- This is a coded simulation only.
-- No backend, database, or external APIs are used.
-- The UI is designed for local demo and presentation use.
+enable
+configure terminal
+access-list 100 deny ip host 192.168.1.10 host 192.168.2.100
+access-list 100 permit ip host 192.168.1.10 host 192.168.2.100
+show status
+show acl
+login userpc
+logout userpc
