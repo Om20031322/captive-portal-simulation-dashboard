@@ -24,10 +24,12 @@ function DeviceCard({ name, category, fields, tone }) {
         {fields.map(([label, value]) => (
           <div
             key={label}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 rounded-2xl border border-white/8 bg-white/[0.03] px-3 py-2.5"
+            className="grid gap-1.5 rounded-2xl border border-white/8 bg-white/[0.03] px-3 py-2.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-3"
           >
             <span className="text-xs text-slate-400">{label}</span>
-            <span className="max-w-[180px] text-right text-xs font-semibold text-slate-100 sm:text-sm">{value}</span>
+            <span className="max-w-full text-left text-xs font-semibold text-slate-100 sm:max-w-[180px] sm:text-right sm:text-sm">
+              {value}
+            </span>
           </div>
         ))}
       </div>

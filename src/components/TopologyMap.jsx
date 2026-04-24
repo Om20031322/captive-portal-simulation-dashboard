@@ -61,6 +61,28 @@ function TopologyMap({ aclState, isAuthenticated, portalReachable }) {
   const userTone = portalReachable ? 'success' : 'danger';
   const routerTone = aclState === 'PERMIT' ? 'success' : 'neutral';
   const portalTone = portalReachable ? 'success' : 'neutral';
+  const mobileFlowCards = [
+    {
+      title: 'UserPC',
+      subtitle: isAuthenticated ? 'Authenticated client' : 'Unauthenticated client',
+      tone: userTone,
+    },
+    {
+      title: 'Access Switch',
+      subtitle: 'Forwarding active',
+      tone: 'neutral',
+    },
+    {
+      title: 'Gateway Router',
+      subtitle: `ACL ${aclState}`,
+      tone: routerTone,
+    },
+    {
+      title: 'Portal Server',
+      subtitle: portalReachable ? 'Reachable service' : 'Authentication service',
+      tone: portalTone,
+    },
+  ];
 
   const routes = {
     user: 'M 132 168 C 220 168, 228 196, 308 196 S 454 196, 522 196 S 670 196, 740 168',
@@ -91,7 +113,73 @@ function TopologyMap({ aclState, isAuthenticated, portalReachable }) {
         </div>
       </div>
 
-      <div className="relative mt-4 aspect-[16/10] min-h-[360px] overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(135deg,rgba(15,23,42,0.95),rgba(2,6,23,0.99))] grid-overlay">
+      <div className="mt-4 grid gap-3 md:hidden">
+        {mobileFlowCards.map((card, index) => (
+          <div key={card.title} className="relative">
+            <div className="rounded-[22px] border border-white/10 bg-slate-900/80 p-4 backdrop-blur-xl">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold tracking-tight text-white">{card.title}</p>
+                  <p className="mt-1 text-[0.68rem] uppercase tracking-[0.18em] text-slate-300">
+                    {card.subtitle}
+                  </p>
+                </div>
+                <span
+                  className={`status-pill ${
+                    card.tone === 'success'
+                      ? 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200'
+                      : card.tone === 'danger'
+                        ? 'border-rose-400/25 bg-rose-500/10 text-rose-200'
+                        : 'border-sky-400/25 bg-sky-500/10 text-sky-200'
+                  }`}
+                >
+                  {card.tone}
+                </span>
+              </div>
+            </div>
+            {index < mobileFlowCards.length - 1 ? (
+              <div className="mx-auto h-6 w-px bg-gradient-to-b from-sky-400/40 to-transparent" />
+            ) : null}
+          </div>
+        ))}
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-4 backdrop-blur-xl">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[0.68rem] uppercase tracking-[0.2em] text-slate-400">Traffic state</p>
+              <span
+                className={`status-pill ${
+                  portalReachable
+                    ? 'border-emerald-400/25 bg-emerald-500/10 text-emerald-200'
+                    : 'border-rose-400/25 bg-rose-500/10 text-rose-200'
+                }`}
+              >
+                {portalReachable ? 'Permitted' : 'Blocked'}
+              </span>
+            </div>
+            <p className="mt-3 text-sm leading-6 text-slate-200">
+              {portalReachable
+                ? 'UserPC traffic is currently permitted through the gateway router to the portal server.'
+                : 'UserPC remains blocked by the gateway router until the simulation applies a permit state.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3">
+            <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-3 backdrop-blur-xl">
+              <p className="text-[0.68rem] uppercase tracking-[0.18em] text-slate-400">User path</p>
+              <p className={`mt-2 text-sm font-semibold ${portalReachable ? 'text-emerald-200' : 'text-rose-200'}`}>
+                {portalReachable ? 'Forwarding to portal' : 'Denied at router'}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-3 backdrop-blur-xl">
+              <p className="text-[0.68rem] uppercase tracking-[0.18em] text-slate-400">Admin path</p>
+              <p className="mt-2 text-sm font-semibold text-emerald-200">Always permitted</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative mt-4 hidden aspect-[16/10] min-h-[360px] overflow-hidden rounded-[30px] border border-white/10 bg-[linear-gradient(135deg,rgba(15,23,42,0.95),rgba(2,6,23,0.99))] grid-overlay md:block">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(56,189,248,0.08),_transparent_42%)]" />
         <div className="absolute left-[35%] top-[19%] h-[44%] w-px bg-gradient-to-b from-transparent via-sky-400/20 to-transparent" />
         <div className="absolute left-[61%] top-[19%] h-[44%] w-px bg-gradient-to-b from-transparent via-sky-400/20 to-transparent" />

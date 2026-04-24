@@ -15,12 +15,12 @@ function StatusSummary({ items }) {
         </div>
       </div>
 
-      <div className="mt-4 grid gap-2.5 md:grid-cols-2 xl:grid-cols-5">
+      <div className="mt-4 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-5">
         {items.map((item) => (
           <div key={item.label} className="metric-card min-h-[92px] p-3.5">
             <p className="text-[0.62rem] uppercase tracking-[0.22em] text-slate-400">{item.label}</p>
             <p className="mt-2 text-sm font-semibold tracking-tight text-white sm:text-base">{item.value}</p>
-            <div className={`status-pill mt-3 ${toneClasses[item.tone]}`}>
+            <div className={`status-pill mt-3 w-fit ${toneClasses[item.tone]}`}>
               <span
                 className={`status-dot ${
                   item.tone === 'success'

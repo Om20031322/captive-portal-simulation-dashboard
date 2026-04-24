@@ -22,7 +22,7 @@ function ActivityLog({ logs }) {
             key={log.id}
             className={`rounded-3xl border p-3.5 animate-slideIn ${toneClasses[log.tone]}`}
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between sm:gap-3">
               <div className="flex min-w-0 gap-3">
                 <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-current opacity-80" />
                 <p className="min-w-0 text-sm font-semibold leading-5">{log.message}</p>

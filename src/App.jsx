@@ -259,14 +259,14 @@ function App() {
     <div className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.08),_transparent_35%)]" />
 
-      <main className="mx-auto flex min-h-screen max-w-[1480px] flex-col gap-4 px-4 py-4 sm:px-5 lg:px-6 xl:gap-5">
+      <main className="mx-auto flex min-h-screen max-w-[1480px] flex-col gap-4 px-3 py-3 sm:px-5 sm:py-4 lg:px-6 xl:gap-5">
         <Header />
 
         <StatusSummary items={summaryItems} />
 
         <section className="panel-grid">
           <div className="col-span-12 flex flex-col gap-4 xl:col-span-8">
-            <div className="panel grid-overlay overflow-hidden p-3 sm:p-4">
+            <div className="panel grid-overlay overflow-hidden p-2.5 sm:p-4">
               <TopologyMap
                 aclState={aclState}
                 isAuthenticated={isAuthenticated}
@@ -278,7 +278,7 @@ function App() {
               <RequestSimulation requestStatus={requestStatus} onRequest={handleRequest} />
 
               <section className="panel p-4 sm:p-5">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
                   <div>
                     <p className="eyebrow">Device Snapshot</p>
                     <h2 className="panel-title mt-1">Core network roles</h2>

@@ -30,7 +30,7 @@ function RouterPanel({ aclState }) {
       </div>
 
       <div className="mt-4 overflow-hidden rounded-3xl border border-white/10 bg-slate-950/45">
-        <div className="grid grid-cols-[1fr_1.1fr_auto] gap-4 bg-white/5 px-4 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-slate-400 sm:grid-cols-[1.1fr_1.2fr_0.8fr]">
+        <div className="hidden grid-cols-[1fr_1.1fr_auto] gap-4 bg-white/5 px-4 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-slate-400 sm:grid sm:grid-cols-[1.1fr_1.2fr_0.8fr]">
           <span>Source</span>
           <span>Destination</span>
           <span>Action</span>
@@ -52,13 +52,24 @@ function RouterPanel({ aclState }) {
         ].map((row) => (
           <div
             key={row.source}
-            className="grid grid-cols-[1fr_1.1fr_auto] items-center gap-4 border-t border-white/10 px-4 py-4 text-sm text-slate-200 sm:grid-cols-[1.1fr_1.2fr_0.8fr]"
+            className="grid gap-2 border-t border-white/10 px-4 py-4 text-sm text-slate-200 sm:grid-cols-[1.1fr_1.2fr_0.8fr] sm:items-center sm:gap-4"
           >
-            <span className="font-medium text-slate-100">{row.source}</span>
-            <span className="text-slate-300">{row.destination}</span>
+            <span className="font-medium text-slate-100">
+              <span className="mr-2 text-[0.68rem] uppercase tracking-[0.18em] text-slate-500 sm:hidden">
+                Source
+              </span>
+              {row.source}
+            </span>
+            <span className="text-slate-300">
+              <span className="mr-2 text-[0.68rem] uppercase tracking-[0.18em] text-slate-500 sm:hidden">
+                Destination
+              </span>
+              {row.destination}
+            </span>
             <span
               className={`w-fit rounded-full px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${row.tone}`}
             >
+              <span className="mr-2 text-slate-500 sm:hidden">Action</span>
               {row.action}
             </span>
           </div>

@@ -284,7 +284,7 @@ function RouterTerminal({
 
   return (
     <section className="panel overflow-hidden p-0">
-      <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-4 sm:px-5">
+      <div className="flex flex-col items-start justify-between gap-3 border-b border-white/10 px-4 py-4 sm:flex-row sm:items-center sm:px-5">
         <div>
           <p className="eyebrow">Router CLI Terminal</p>
           <h2 className="panel-title mt-1">Controlled command simulation</h2>
@@ -308,7 +308,7 @@ function RouterTerminal({
         <div className="rounded-[24px] border border-emerald-400/15 bg-slate-950 shadow-[0_0_24px_rgba(15,23,42,0.45)]">
           <div
             ref={terminalBodyRef}
-            className="max-h-[330px] min-h-[260px] space-y-2 overflow-y-auto px-4 py-4 font-mono text-sm leading-6 text-emerald-100 sm:px-5"
+            className="max-h-[330px] min-h-[260px] space-y-2 overflow-y-auto px-3 py-4 font-mono text-[0.82rem] leading-6 text-emerald-100 sm:px-5 sm:text-sm"
           >
             {outputLines.map((line) => (
               <p
@@ -332,9 +332,11 @@ function RouterTerminal({
 
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-3 border-t border-emerald-400/10 bg-slate-950/90 px-4 py-4 sm:px-5"
+            className="flex flex-col items-stretch gap-2 border-t border-emerald-400/10 bg-slate-950/90 px-3 py-4 sm:flex-row sm:items-center sm:gap-3 sm:px-5"
           >
-            <span className="shrink-0 font-mono text-sm text-emerald-300">{prompt}</span>
+            <span className="shrink-0 overflow-hidden text-ellipsis whitespace-nowrap font-mono text-sm text-emerald-300 sm:max-w-none">
+              {prompt}
+            </span>
             <div className="relative flex-1">
               <input
                 ref={inputRef}
